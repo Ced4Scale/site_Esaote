@@ -25,10 +25,10 @@ var FT_CLASSES = {
       { iso: "2018-07-01", label: "1er juil. 2018", plein: { paris: { amorti: 124.62, nonAmorti: 188.36 }, idf: { amorti: 120.94, nonAmorti: 183.96 }, province: { amorti: 119.68, nonAmorti: 184.00 } }, reduits: { seuil1: 69.00, seuil2: 52.54, plafond: 26.11 } },
       { iso: "2019-01-01", label: "1er janv. 2019", plein: { paris: { amorti: 124.62, nonAmorti: 188.36 }, idf: { amorti: 120.94, nonAmorti: 183.96 }, province: { amorti: 119.68, nonAmorti: 184.00 } }, reduits: { seuil1: 70.10, seuil2: 55.69, plafond: 26.11 } },
       { iso: "2024-03-01", label: "1er mars 2024", plein: { paris: { amorti: 130.54, nonAmorti: 194.28 }, idf: { amorti: 126.86, nonAmorti: 189.88 }, province: { amorti: 125.60, nonAmorti: 189.92 } }, reduits: { seuil1: 73.94, seuil2: 59.53, plafond: 29.95 } },
-      { iso: "2025-11-05", label: "5 nov. 2025", plein: { paris: { amorti: 75.42, nonAmorti: 178.73 }, idf: { amorti: 74.97, nonAmorti: 174.69 }, province: { amorti: 74.81, nonAmorti: 174.72 } }, reduits: { seuil1: 42.93, seuil2: 36.18, plafond: 23.83 } },
-      { iso: "2026-01-01", label: "1er janv. 2026", plein: { paris: { amorti: 75.42, nonAmorti: 178.73 }, idf: { amorti: 74.97, nonAmorti: 174.69 }, province: { amorti: 74.81, nonAmorti: 174.72 } }, reduits: { seuil1: 50.51, seuil2: 42.57, plafond: 28.04 } },
-      { iso: "2026-07-01", label: "1er juil. 2026", plein: { paris: { amorti: 74.63, nonAmorti: 174.85 }, idf: { amorti: 74.19, nonAmorti: 170.89 }, province: { amorti: 74.03, nonAmorti: 170.92 } }, reduits: { seuil1: 50.51, seuil2: 42.57, plafond: 28.04 } },
-      { iso: "2027-01-01", label: "1er janv. 2027", plein: { paris: { amorti: 73.85, nonAmorti: 169.80 }, idf: { amorti: 73.40, nonAmorti: 165.95 }, province: { amorti: 73.25, nonAmorti: 165.99 } }, reduits: { seuil1: 50.51, seuil2: 42.57, plafond: 28.04 } }
+      { iso: "2025-11-05", label: "5 nov. 2025", plein: { paris: { amorti: 125.32, nonAmorti: 178.73 }, idf: { amorti: 121.79, nonAmorti: 174.69 }, province: { amorti: 120.58, nonAmorti: 174.72 } }, reduits: { seuil1: 62.85, seuil2: 50.60, plafond: 25.46 } },
+      { iso: "2026-01-01", label: "1er janv. 2026", plein: { paris: { amorti: 125.32, nonAmorti: 178.73 }, idf: { amorti: 121.79, nonAmorti: 174.69 }, province: { amorti: 120.58, nonAmorti: 174.72 } }, reduits: { seuil1: 73.94, seuil2: 59.53, plafond: 29.95 } },
+      { iso: "2026-07-01", label: "1er juil. 2026", plein: { paris: { amorti: 124.01, nonAmorti: 174.85 }, idf: { amorti: 120.52, nonAmorti: 170.89 }, province: { amorti: 119.32, nonAmorti: 170.92 } }, reduits: { seuil1: 73.94, seuil2: 59.53, plafond: 29.95 } },
+      { iso: "2027-01-01", label: "1er janv. 2027", plein: { paris: { amorti: 122.71, nonAmorti: 169.80 }, idf: { amorti: 119.25, nonAmorti: 165.95 }, province: { amorti: 118.06, nonAmorti: 165.99 } }, reduits: { seuil1: 73.94, seuil2: 59.53, plafond: 29.95 } }
     ]
   },
   t15: {
@@ -42,16 +42,18 @@ var FT_CLASSES = {
        (44,81/37,89/24,91 puis 52,72/44,58/29,30) pris ici par erreur étaient ceux de la
        colonne ostéoarticulaire, jamais ceux de la vraie classe généraliste — qui
        partage en fait le MÊME tarif réduit que la classe ≤ 0,5 T (confirmé par le PDF,
-       colonnes identiques). Le tarif plein (amorti/non amorti) n'était PAS concerné,
-       déjà correct. */
+       colonnes identiques). Corrigé le 01/12/2026 : le tarif plein AMORTI était lui aussi faux (colonne
+       ostéoarticulaire). Dans le PDF, la cellule « amortis, forfaits pleins » est FUSIONNÉE
+       sur les 3 colonnes ≤ 0,5 T, > 0,5 T et < 1,5 T, 1,5 T (idem forfaits réduits). La
+       classe « > 0,5 T et < 1,5 T » avait pris la colonne « 1,5 T dédié aux membres ». */
     dates: [
       { iso: "2018-07-01", label: "1er juil. 2018", plein: { paris: { amorti: 124.62, nonAmorti: 170.24 }, idf: { amorti: 120.94, nonAmorti: 166.55 }, province: { amorti: 119.68, nonAmorti: 165.22 } }, reduits: { seuil1: 69.00, seuil2: 52.54, plafond: 26.11 } },
       { iso: "2019-01-01", label: "1er janv. 2019", plein: { paris: { amorti: 124.62, nonAmorti: 171.09 }, idf: { amorti: 120.94, nonAmorti: 167.38 }, province: { amorti: 119.68, nonAmorti: 166.05 } }, reduits: { seuil1: 70.10, seuil2: 55.69, plafond: 26.11 } },
       { iso: "2024-03-01", label: "1er mars 2024", plein: { paris: { amorti: 130.54, nonAmorti: 177.01 }, idf: { amorti: 126.86, nonAmorti: 173.30 }, province: { amorti: 125.60, nonAmorti: 171.97 } }, reduits: { seuil1: 73.94, seuil2: 59.53, plafond: 29.95 } },
-      { iso: "2025-11-05", label: "5 nov. 2025", plein: { paris: { amorti: 87.94, nonAmorti: 162.85 }, idf: { amorti: 86.94, nonAmorti: 159.44 }, province: { amorti: 86.59, nonAmorti: 158.21 } }, reduits: { seuil1: 62.85, seuil2: 50.60, plafond: 25.46 } },
-      { iso: "2026-01-01", label: "1er janv. 2026", plein: { paris: { amorti: 87.94, nonAmorti: 162.85 }, idf: { amorti: 86.94, nonAmorti: 159.44 }, province: { amorti: 86.59, nonAmorti: 158.21 } }, reduits: { seuil1: 73.94, seuil2: 59.53, plafond: 29.95 } },
-      { iso: "2026-07-01", label: "1er juil. 2026", plein: { paris: { amorti: 87.02, nonAmorti: 159.31 }, idf: { amorti: 86.03, nonAmorti: 155.97 }, province: { amorti: 85.69, nonAmorti: 154.77 } }, reduits: { seuil1: 73.94, seuil2: 59.53, plafond: 29.95 } },
-      { iso: "2027-01-01", label: "1er janv. 2027", plein: { paris: { amorti: 86.10, nonAmorti: 154.71 }, idf: { amorti: 85.13, nonAmorti: 151.46 }, province: { amorti: 84.79, nonAmorti: 150.30 } }, reduits: { seuil1: 73.94, seuil2: 59.53, plafond: 29.95 } }
+      { iso: "2025-11-05", label: "5 nov. 2025", plein: { paris: { amorti: 125.32, nonAmorti: 162.85 }, idf: { amorti: 121.79, nonAmorti: 159.44 }, province: { amorti: 120.58, nonAmorti: 158.21 } }, reduits: { seuil1: 62.85, seuil2: 50.60, plafond: 25.46 } },
+      { iso: "2026-01-01", label: "1er janv. 2026", plein: { paris: { amorti: 125.32, nonAmorti: 162.85 }, idf: { amorti: 121.79, nonAmorti: 159.44 }, province: { amorti: 120.58, nonAmorti: 158.21 } }, reduits: { seuil1: 73.94, seuil2: 59.53, plafond: 29.95 } },
+      { iso: "2026-07-01", label: "1er juil. 2026", plein: { paris: { amorti: 124.01, nonAmorti: 159.31 }, idf: { amorti: 120.52, nonAmorti: 155.97 }, province: { amorti: 119.32, nonAmorti: 154.77 } }, reduits: { seuil1: 73.94, seuil2: 59.53, plafond: 29.95 } },
+      { iso: "2027-01-01", label: "1er janv. 2027", plein: { paris: { amorti: 122.71, nonAmorti: 154.71 }, idf: { amorti: 119.25, nonAmorti: 151.46 }, province: { amorti: 118.06, nonAmorti: 150.30 } }, reduits: { seuil1: 73.94, seuil2: 59.53, plafond: 29.95 } }
     ]
   },
   sup15: {
