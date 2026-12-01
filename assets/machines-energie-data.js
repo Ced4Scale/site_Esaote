@@ -782,6 +782,48 @@ var ENERGIE_MACHINES = [
   }
 ];
 
+// ---------- Siemens 0,55 T (ajoutées le 01/12/2026) — liste À PART : seules les pages qui l'ajoutent
+// elles-mêmes à ENERGIE_MACHINES les proposent (aujourd'hui : simulateur-unifie.html). Le simulateur
+// Afrique a ses propres fiches 0,55 T. ----------
+var MACHINES_SIEMENS_055T = [
+  {
+    key: "siemens-freemax",
+    nomCourt: "Siemens Free.Max 0,55 T",
+    champT: 0.55,
+    marque: "Siemens",
+    modele: "MAGNETOM Free.Max (0,55 T, tunnel de 80 cm)",
+    aimant: "supraconducteur",
+    eteint: 7.01,
+    pret: 9.07,
+    mesure: 14.22,
+    dureeAcquisitionMinutes: 12,
+    dureeChangementMinutes: 3,
+    coeffRefroidissementLT: 0.33,
+    climSalleKw: 2.5,
+    refroidissement: "eau ou air (selon la fiche Siemens) + climatisation de la salle d'examen",
+    confiance: "Puissance IRM CONFIRMÉE par la Déclaration Environnementale de Produit officielle Siemens Healthineers (méthode COCIR) : « System off 7.01 kW / Ready for measurement 9.07 kW / Scan 14.22 kW ». Surcoût local technique, climatisation de salle et durées restent des estimations Ced4Scale.",
+    sourceUrl: "https://marketing.webassets.siemens-healthineers.com/4bc3973de3873140/14fc2f29bd73/siemens-healthineers_mr_magnetom-free.max_EPD_brochure.pdf"
+  },
+  {
+    key: "siemens-freestar",
+    nomCourt: "Siemens Free.Star 0,55 T",
+    champT: 0.55,
+    marque: "Siemens",
+    modele: "MAGNETOM Free.Star (0,55 T, tunnel de 60 cm)",
+    aimant: "supraconducteur",
+    eteint: 7.01,
+    pret: 7.89,
+    mesure: 9.05,
+    dureeAcquisitionMinutes: 12,
+    dureeChangementMinutes: 3,
+    coeffRefroidissementLT: 0.33,
+    climSalleKw: 2.5,
+    refroidissement: "eau ou air (selon la fiche Siemens) + climatisation de la salle d'examen",
+    confiance: "Puissance IRM CONFIRMÉE par la Déclaration Environnementale de Produit officielle Siemens Healthineers (méthode COCIR) : « System off 7.01 kW / Ready for measurement 7.89 kW / Scan 9.05 kW ». Surcoût local technique, climatisation de salle et durées restent des estimations Ced4Scale.",
+    sourceUrl: "https://marketing.webassets.siemens-healthineers.com/7196d5ad3d4de8b9/23ddf8a43833/siemens-healthineers_mr_MAGNETOM-FreeStar_EPD_Brochure.pdf"
+  }
+];
+
 // ---- Marques d'IRM CONCURRENTES verrouillées par mot de passe (21/09/2026) — pas les
 // scanners, pas Esaote, pas les 2 génériques ci-dessus. Fonction partagée par référence
 // (pas de JS partagé entre pages sur ce site : chaque simulateur qui gate ses IRM

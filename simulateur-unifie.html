@@ -108,7 +108,7 @@
   <link rel="stylesheet" href="styles.css?v=20260911b-quicksend" />
   <script data-goatcounter="https://ced4scale.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   <script src="assets/forfaits-techniques-data.js?v=20261201-amortis"></script>
-  <script src="assets/machines-energie-data.js?v=20260922-ct-generique"></script>
+  <script src="assets/machines-energie-data.js?v=20261201-055t"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" integrity="sha512-qZvrmS2ekKPF2mSznTQsxqPgnpkI4DNTlrdUmTzrDgektczlKNRRhy5X5AAOnx5S09ydFYWWNSfcEqDTTHgtNA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <style>
     /* Verrou "marques concurrentes" (21/09/2026) — display posé sur la classe, pas en
@@ -2345,6 +2345,11 @@
       // ---------------------------------------------------------------------
       // Listes de machines (assets/machines-energie-data.js)
       // ---------------------------------------------------------------------
+      // IRM Siemens 0,55 T (01/12/2026) : insérées avant la première Siemens ; marque concurrente, donc sous le même verrou.
+      (function () {
+        var i = ENERGIE_MACHINES.findIndex(function (m) { return m.marque === "Siemens"; });
+        Array.prototype.splice.apply(ENERGIE_MACHINES, [i, 0].concat(MACHINES_SIEMENS_055T));
+      })();
       var MACHINES_IRM = ENERGIE_MACHINES.filter(function (m) { return m.type !== "ct" && m.type !== "peroperatoire"; });
       var MACHINES_SCANNER = ENERGIE_MACHINES.filter(function (m) { return m.type === "ct"; });
       var MACHINES_ESAOTE = ENERGIE_MACHINES.filter(function (m) { return m.marque === "Esaote" && m.type !== "peroperatoire"; });
@@ -2435,6 +2440,8 @@
         "esaote-s-scan": 14000,
         "esaote-g-scan": 16000,
         "esaote-magnifico": 16000,
+        "siemens-freestar": 15000, // 0,55 T : estimations validées par Cédric le 01/12/2026
+        "siemens-freemax": 17500,
         "siemens-altea": 24000,
         "siemens-sola-xj": 25500,
         "siemens-sola-xq": 26500,
@@ -2478,7 +2485,7 @@
         var m = machineParKey(select.value);
         if (!m) return;
         // Débits par défaut imposés par Cédric (21/09/2026), avant le calcul générique.
-        var DEBIT_DEFAUT = { "esaote-o-scan": 3, "generique-15t": 4, "generique-3t": 4 };
+        var DEBIT_DEFAUT = { "esaote-o-scan": 3, "generique-15t": 4, "generique-3t": 4, "siemens-freemax": 3.5, "siemens-freestar": 3.5 };
         if (DEBIT_DEFAUT[m.key] != null) input.value = DEBIT_DEFAUT[m.key];
         else {
           var minutes = m.dureeChangementMinutes + m.dureeAcquisitionMinutes;
@@ -3817,6 +3824,7 @@
           if (String(m.key).indexOf("esaote-") === 0) return 4.2;
           if (m.champT >= 3) return 6;
           if (m.champT >= 1.5) return 5.5;
+          if (m.champT === 0.55) return 5; // 0,55 T (01/12/2026)
         }
         var minutes = m.dureeChangementMinutes + m.dureeAcquisitionMinutes;
         return minutes > 0 ? 60 / minutes : Infinity;
